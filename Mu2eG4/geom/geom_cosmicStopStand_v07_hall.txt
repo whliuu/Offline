@@ -1,0 +1,651 @@
+// Cosmic stopping stand (geom_common_extracted_v07.txt, from make_stand_geom.py) with the detector
+// train's external stands B1-B4 and their rails in the KPP hall, as Saddle boxes (types 10 on, after the
+// real saddles: KinKal reads ExtShieldDownstream boxes as concrete planes, so not those).
+// Mass: external stands 1084 kg. Their members are assumed (6 x 6 x 3/8 in 6061 box sections); their
+// outline and heights are from DocDB 23509 and 55060. Nothing is placed inside garageFakeDS3Vacuum, which
+// v07 starts at z = 21274, so the stands' tops and the rails stop at z = 21273;
+// stand A is left out (the IFB is there).
+// Written by CosmicStopStand fullsim/hallgeom.py; do not edit by hand.
+
+#include "Offline/Mu2eG4/geom/geom_common_extracted_v07.txt"
+
+// the 9 saddle types of Saddle_v03.txt stay as they are; these follow them
+int Saddle.numberOfBoxTypes = 58;
+// 10: B1 bottom rail -x, 36.7 kg
+int Saddle.nBoxType10 = 1;
+int Saddle.nVertType10 = 4;
+vector<double> Saddle.outlineType10UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType10VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType10 = 2500.000;
+string Saddle.materialType10 = "G4_Al";
+vector<double> Saddle.centerType10Box1 = {-4640.600, -2235.790, 19079.000};
+string Saddle.orientationType10Box1 = "000";
+int Saddle.nHolesType10 = 0;
+int Saddle.nNotchesType10 = 1;
+vector<double> Saddle.notchCenterType10Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType10Notch1 = {66.675, 66.675, 1251.000};
+// 11: B1 top beam -x, 36.7 kg
+int Saddle.nBoxType11 = 1;
+int Saddle.nVertType11 = 4;
+vector<double> Saddle.outlineType11UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType11VVerts = {-76.195, 76.195, 76.195, -76.195};
+double Saddle.lengthType11 = 2500.000;
+string Saddle.materialType11 = "G4_Al";
+vector<double> Saddle.centerType11Box1 = {-4404.000, -826.205, 19079.000};
+string Saddle.orientationType11Box1 = "000";
+int Saddle.nHolesType11 = 0;
+int Saddle.nNotchesType11 = 1;
+vector<double> Saddle.notchCenterType11Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType11Notch1 = {66.675, 66.670, 1251.000};
+// 12: B1 leg -x upstream, 18.5 kg
+int Saddle.nBoxType12 = 1;
+int Saddle.nVertType12 = 4;
+vector<double> Saddle.outlineType12UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType12VVerts = {-628.585, 628.585, 628.585, -628.585};
+double Saddle.lengthType12 = 152.400;
+string Saddle.materialType12 = "G4_Al";
+vector<double> Saddle.centerType12Box1 = {-4404.000, -1530.995, 17955.200};
+string Saddle.orientationType12Box1 = "000";
+int Saddle.nHolesType12 = 0;
+int Saddle.nNotchesType12 = 1;
+vector<double> Saddle.notchCenterType12Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType12Notch1 = {66.675, 629.585, 66.675};
+// 13: B1 leg -x downstream, 18.5 kg
+int Saddle.nBoxType13 = 1;
+int Saddle.nVertType13 = 4;
+vector<double> Saddle.outlineType13UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType13VVerts = {-628.585, 628.585, 628.585, -628.585};
+double Saddle.lengthType13 = 152.400;
+string Saddle.materialType13 = "G4_Al";
+vector<double> Saddle.centerType13Box1 = {-4404.000, -1530.995, 20202.800};
+string Saddle.orientationType13Box1 = "000";
+int Saddle.nHolesType13 = 0;
+int Saddle.nNotchesType13 = 1;
+vector<double> Saddle.notchCenterType13Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType13Notch1 = {66.675, 629.585, 66.675};
+// 14: B1 bottom rail +x, 36.7 kg
+int Saddle.nBoxType14 = 1;
+int Saddle.nVertType14 = 4;
+vector<double> Saddle.outlineType14UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType14VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType14 = 2500.000;
+string Saddle.materialType14 = "G4_Al";
+vector<double> Saddle.centerType14Box1 = {-3167.400, -2235.790, 19079.000};
+string Saddle.orientationType14Box1 = "000";
+int Saddle.nHolesType14 = 0;
+int Saddle.nNotchesType14 = 1;
+vector<double> Saddle.notchCenterType14Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType14Notch1 = {66.675, 66.675, 1251.000};
+// 15: B1 top beam +x, 36.7 kg
+int Saddle.nBoxType15 = 1;
+int Saddle.nVertType15 = 4;
+vector<double> Saddle.outlineType15UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType15VVerts = {-76.195, 76.195, 76.195, -76.195};
+double Saddle.lengthType15 = 2500.000;
+string Saddle.materialType15 = "G4_Al";
+vector<double> Saddle.centerType15Box1 = {-3404.000, -826.205, 19079.000};
+string Saddle.orientationType15Box1 = "000";
+int Saddle.nHolesType15 = 0;
+int Saddle.nNotchesType15 = 1;
+vector<double> Saddle.notchCenterType15Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType15Notch1 = {66.675, 66.670, 1251.000};
+// 16: B1 leg +x upstream, 18.5 kg
+int Saddle.nBoxType16 = 1;
+int Saddle.nVertType16 = 4;
+vector<double> Saddle.outlineType16UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType16VVerts = {-628.585, 628.585, 628.585, -628.585};
+double Saddle.lengthType16 = 152.400;
+string Saddle.materialType16 = "G4_Al";
+vector<double> Saddle.centerType16Box1 = {-3404.000, -1530.995, 17955.200};
+string Saddle.orientationType16Box1 = "000";
+int Saddle.nHolesType16 = 0;
+int Saddle.nNotchesType16 = 1;
+vector<double> Saddle.notchCenterType16Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType16Notch1 = {66.675, 629.585, 66.675};
+// 17: B1 leg +x downstream, 18.5 kg
+int Saddle.nBoxType17 = 1;
+int Saddle.nVertType17 = 4;
+vector<double> Saddle.outlineType17UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType17VVerts = {-628.585, 628.585, 628.585, -628.585};
+double Saddle.lengthType17 = 152.400;
+string Saddle.materialType17 = "G4_Al";
+vector<double> Saddle.centerType17Box1 = {-3404.000, -1530.995, 20202.800};
+string Saddle.orientationType17Box1 = "000";
+int Saddle.nHolesType17 = 0;
+int Saddle.nNotchesType17 = 1;
+vector<double> Saddle.notchCenterType17Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType17Notch1 = {66.675, 629.585, 66.675};
+// 18: B1 bottom cross member upstream, 19.4 kg
+int Saddle.nBoxType18 = 1;
+int Saddle.nVertType18 = 4;
+vector<double> Saddle.outlineType18UVerts = {660.390, 660.390, -660.390, -660.390};
+vector<double> Saddle.outlineType18VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType18 = 152.400;
+string Saddle.materialType18 = "G4_Al";
+vector<double> Saddle.centerType18Box1 = {-3904.000, -2235.790, 17955.200};
+string Saddle.orientationType18Box1 = "000";
+int Saddle.nHolesType18 = 0;
+int Saddle.nNotchesType18 = 1;
+vector<double> Saddle.notchCenterType18Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType18Notch1 = {661.390, 66.675, 66.675};
+// 19: B1 cross tie upstream, 12.5 kg
+int Saddle.nBoxType19 = 1;
+int Saddle.nVertType19 = 4;
+vector<double> Saddle.outlineType19UVerts = {423.790, 423.790, -423.790, -423.790};
+vector<double> Saddle.outlineType19VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType19 = 152.400;
+string Saddle.materialType19 = "G4_Al";
+vector<double> Saddle.centerType19Box1 = {-3904.000, -1353.800, 17955.200};
+string Saddle.orientationType19Box1 = "000";
+int Saddle.nHolesType19 = 0;
+int Saddle.nNotchesType19 = 1;
+vector<double> Saddle.notchCenterType19Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType19Notch1 = {424.790, 66.675, 66.675};
+// 20: B1 top cross member upstream, 12.5 kg
+int Saddle.nBoxType20 = 1;
+int Saddle.nVertType20 = 4;
+vector<double> Saddle.outlineType20UVerts = {423.790, 423.790, -423.790, -423.790};
+vector<double> Saddle.outlineType20VVerts = {-76.195, 76.195, 76.195, -76.195};
+double Saddle.lengthType20 = 152.400;
+string Saddle.materialType20 = "G4_Al";
+vector<double> Saddle.centerType20Box1 = {-3904.000, -826.205, 17955.200};
+string Saddle.orientationType20Box1 = "000";
+int Saddle.nHolesType20 = 0;
+int Saddle.nNotchesType20 = 1;
+vector<double> Saddle.notchCenterType20Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType20Notch1 = {424.790, 66.670, 66.675};
+// 21: B1 bottom cross member downstream, 19.4 kg
+int Saddle.nBoxType21 = 1;
+int Saddle.nVertType21 = 4;
+vector<double> Saddle.outlineType21UVerts = {660.390, 660.390, -660.390, -660.390};
+vector<double> Saddle.outlineType21VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType21 = 152.400;
+string Saddle.materialType21 = "G4_Al";
+vector<double> Saddle.centerType21Box1 = {-3904.000, -2235.790, 20202.800};
+string Saddle.orientationType21Box1 = "000";
+int Saddle.nHolesType21 = 0;
+int Saddle.nNotchesType21 = 1;
+vector<double> Saddle.notchCenterType21Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType21Notch1 = {661.390, 66.675, 66.675};
+// 22: B1 cross tie downstream, 12.5 kg
+int Saddle.nBoxType22 = 1;
+int Saddle.nVertType22 = 4;
+vector<double> Saddle.outlineType22UVerts = {423.790, 423.790, -423.790, -423.790};
+vector<double> Saddle.outlineType22VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType22 = 152.400;
+string Saddle.materialType22 = "G4_Al";
+vector<double> Saddle.centerType22Box1 = {-3904.000, -1353.800, 20202.800};
+string Saddle.orientationType22Box1 = "000";
+int Saddle.nHolesType22 = 0;
+int Saddle.nNotchesType22 = 1;
+vector<double> Saddle.notchCenterType22Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType22Notch1 = {424.790, 66.675, 66.675};
+// 23: B1 top cross member downstream, 12.5 kg
+int Saddle.nBoxType23 = 1;
+int Saddle.nVertType23 = 4;
+vector<double> Saddle.outlineType23UVerts = {423.790, 423.790, -423.790, -423.790};
+vector<double> Saddle.outlineType23VVerts = {-76.195, 76.195, 76.195, -76.195};
+double Saddle.lengthType23 = 152.400;
+string Saddle.materialType23 = "G4_Al";
+vector<double> Saddle.centerType23Box1 = {-3904.000, -826.205, 20202.800};
+string Saddle.orientationType23Box1 = "000";
+int Saddle.nHolesType23 = 0;
+int Saddle.nNotchesType23 = 1;
+vector<double> Saddle.notchCenterType23Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType23Notch1 = {424.790, 66.670, 66.675};
+// 24: B2 bottom rail -x, 36.7 kg
+int Saddle.nBoxType24 = 1;
+int Saddle.nVertType24 = 4;
+vector<double> Saddle.outlineType24UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType24VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType24 = 2500.000;
+string Saddle.materialType24 = "G4_Al";
+vector<double> Saddle.centerType24Box1 = {-4640.600, -2235.790, 21599.000};
+string Saddle.orientationType24Box1 = "000";
+int Saddle.nHolesType24 = 0;
+int Saddle.nNotchesType24 = 1;
+vector<double> Saddle.notchCenterType24Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType24Notch1 = {66.675, 66.675, 1251.000};
+// 25: B2 top beam -x, 13.6 kg
+int Saddle.nBoxType25 = 1;
+int Saddle.nVertType25 = 4;
+vector<double> Saddle.outlineType25UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType25VVerts = {-76.195, 76.195, 76.195, -76.195};
+double Saddle.lengthType25 = 924.000;
+string Saddle.materialType25 = "G4_Al";
+vector<double> Saddle.centerType25Box1 = {-4404.000, -826.205, 20811.000};
+string Saddle.orientationType25Box1 = "000";
+int Saddle.nHolesType25 = 0;
+int Saddle.nNotchesType25 = 1;
+vector<double> Saddle.notchCenterType25Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType25Notch1 = {66.675, 66.670, 463.000};
+// 26: B2 leg -x upstream, 18.5 kg
+int Saddle.nBoxType26 = 1;
+int Saddle.nVertType26 = 4;
+vector<double> Saddle.outlineType26UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType26VVerts = {-628.585, 628.585, 628.585, -628.585};
+double Saddle.lengthType26 = 152.400;
+string Saddle.materialType26 = "G4_Al";
+vector<double> Saddle.centerType26Box1 = {-4404.000, -1530.995, 20475.200};
+string Saddle.orientationType26Box1 = "000";
+int Saddle.nHolesType26 = 0;
+int Saddle.nNotchesType26 = 1;
+vector<double> Saddle.notchCenterType26Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType26Notch1 = {66.675, 629.585, 66.675};
+// 27: B2 leg -x downstream (lower part), 14.4 kg
+int Saddle.nBoxType27 = 1;
+int Saddle.nVertType27 = 4;
+vector<double> Saddle.outlineType27UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType27VVerts = {-489.308, 489.308, 489.308, -489.308};
+double Saddle.lengthType27 = 152.400;
+string Saddle.materialType27 = "G4_Al";
+vector<double> Saddle.centerType27Box1 = {-4404.000, -1670.272, 22722.800};
+string Saddle.orientationType27Box1 = "000";
+int Saddle.nHolesType27 = 0;
+int Saddle.nNotchesType27 = 1;
+vector<double> Saddle.notchCenterType27Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType27Notch1 = {66.675, 490.308, 66.675};
+// 28: B2 bottom rail +x, 36.7 kg
+int Saddle.nBoxType28 = 1;
+int Saddle.nVertType28 = 4;
+vector<double> Saddle.outlineType28UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType28VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType28 = 2500.000;
+string Saddle.materialType28 = "G4_Al";
+vector<double> Saddle.centerType28Box1 = {-3167.400, -2235.790, 21599.000};
+string Saddle.orientationType28Box1 = "000";
+int Saddle.nHolesType28 = 0;
+int Saddle.nNotchesType28 = 1;
+vector<double> Saddle.notchCenterType28Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType28Notch1 = {66.675, 66.675, 1251.000};
+// 29: B2 top beam +x, 13.6 kg
+int Saddle.nBoxType29 = 1;
+int Saddle.nVertType29 = 4;
+vector<double> Saddle.outlineType29UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType29VVerts = {-76.195, 76.195, 76.195, -76.195};
+double Saddle.lengthType29 = 924.000;
+string Saddle.materialType29 = "G4_Al";
+vector<double> Saddle.centerType29Box1 = {-3404.000, -826.205, 20811.000};
+string Saddle.orientationType29Box1 = "000";
+int Saddle.nHolesType29 = 0;
+int Saddle.nNotchesType29 = 1;
+vector<double> Saddle.notchCenterType29Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType29Notch1 = {66.675, 66.670, 463.000};
+// 30: B2 leg +x upstream, 18.5 kg
+int Saddle.nBoxType30 = 1;
+int Saddle.nVertType30 = 4;
+vector<double> Saddle.outlineType30UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType30VVerts = {-628.585, 628.585, 628.585, -628.585};
+double Saddle.lengthType30 = 152.400;
+string Saddle.materialType30 = "G4_Al";
+vector<double> Saddle.centerType30Box1 = {-3404.000, -1530.995, 20475.200};
+string Saddle.orientationType30Box1 = "000";
+int Saddle.nHolesType30 = 0;
+int Saddle.nNotchesType30 = 1;
+vector<double> Saddle.notchCenterType30Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType30Notch1 = {66.675, 629.585, 66.675};
+// 31: B2 leg +x downstream (lower part), 14.4 kg
+int Saddle.nBoxType31 = 1;
+int Saddle.nVertType31 = 4;
+vector<double> Saddle.outlineType31UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType31VVerts = {-489.308, 489.308, 489.308, -489.308};
+double Saddle.lengthType31 = 152.400;
+string Saddle.materialType31 = "G4_Al";
+vector<double> Saddle.centerType31Box1 = {-3404.000, -1670.272, 22722.800};
+string Saddle.orientationType31Box1 = "000";
+int Saddle.nHolesType31 = 0;
+int Saddle.nNotchesType31 = 1;
+vector<double> Saddle.notchCenterType31Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType31Notch1 = {66.675, 490.308, 66.675};
+// 32: B2 bottom cross member upstream, 19.4 kg
+int Saddle.nBoxType32 = 1;
+int Saddle.nVertType32 = 4;
+vector<double> Saddle.outlineType32UVerts = {660.390, 660.390, -660.390, -660.390};
+vector<double> Saddle.outlineType32VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType32 = 152.400;
+string Saddle.materialType32 = "G4_Al";
+vector<double> Saddle.centerType32Box1 = {-3904.000, -2235.790, 20475.200};
+string Saddle.orientationType32Box1 = "000";
+int Saddle.nHolesType32 = 0;
+int Saddle.nNotchesType32 = 1;
+vector<double> Saddle.notchCenterType32Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType32Notch1 = {661.390, 66.675, 66.675};
+// 33: B2 cross tie upstream, 12.5 kg
+int Saddle.nBoxType33 = 1;
+int Saddle.nVertType33 = 4;
+vector<double> Saddle.outlineType33UVerts = {423.790, 423.790, -423.790, -423.790};
+vector<double> Saddle.outlineType33VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType33 = 152.400;
+string Saddle.materialType33 = "G4_Al";
+vector<double> Saddle.centerType33Box1 = {-3904.000, -1353.800, 20475.200};
+string Saddle.orientationType33Box1 = "000";
+int Saddle.nHolesType33 = 0;
+int Saddle.nNotchesType33 = 1;
+vector<double> Saddle.notchCenterType33Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType33Notch1 = {424.790, 66.675, 66.675};
+// 34: B2 top cross member upstream, 12.5 kg
+int Saddle.nBoxType34 = 1;
+int Saddle.nVertType34 = 4;
+vector<double> Saddle.outlineType34UVerts = {423.790, 423.790, -423.790, -423.790};
+vector<double> Saddle.outlineType34VVerts = {-76.195, 76.195, 76.195, -76.195};
+double Saddle.lengthType34 = 152.400;
+string Saddle.materialType34 = "G4_Al";
+vector<double> Saddle.centerType34Box1 = {-3904.000, -826.205, 20475.200};
+string Saddle.orientationType34Box1 = "000";
+int Saddle.nHolesType34 = 0;
+int Saddle.nNotchesType34 = 1;
+vector<double> Saddle.notchCenterType34Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType34Notch1 = {424.790, 66.670, 66.675};
+// 35: B2 bottom cross member downstream, 19.4 kg
+int Saddle.nBoxType35 = 1;
+int Saddle.nVertType35 = 4;
+vector<double> Saddle.outlineType35UVerts = {660.390, 660.390, -660.390, -660.390};
+vector<double> Saddle.outlineType35VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType35 = 152.400;
+string Saddle.materialType35 = "G4_Al";
+vector<double> Saddle.centerType35Box1 = {-3904.000, -2235.790, 22722.800};
+string Saddle.orientationType35Box1 = "000";
+int Saddle.nHolesType35 = 0;
+int Saddle.nNotchesType35 = 1;
+vector<double> Saddle.notchCenterType35Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType35Notch1 = {661.390, 66.675, 66.675};
+// 36: B2 cross tie downstream, 12.5 kg
+int Saddle.nBoxType36 = 1;
+int Saddle.nVertType36 = 4;
+vector<double> Saddle.outlineType36UVerts = {423.790, 423.790, -423.790, -423.790};
+vector<double> Saddle.outlineType36VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType36 = 152.400;
+string Saddle.materialType36 = "G4_Al";
+vector<double> Saddle.centerType36Box1 = {-3904.000, -1353.800, 22722.800};
+string Saddle.orientationType36Box1 = "000";
+int Saddle.nHolesType36 = 0;
+int Saddle.nNotchesType36 = 1;
+vector<double> Saddle.notchCenterType36Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType36Notch1 = {424.790, 66.675, 66.675};
+// 37: B3 bottom rail -x, 36.7 kg
+int Saddle.nBoxType37 = 1;
+int Saddle.nVertType37 = 4;
+vector<double> Saddle.outlineType37UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType37VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType37 = 2500.000;
+string Saddle.materialType37 = "G4_Al";
+vector<double> Saddle.centerType37Box1 = {-4640.600, -2235.790, 24119.000};
+string Saddle.orientationType37Box1 = "000";
+int Saddle.nHolesType37 = 0;
+int Saddle.nNotchesType37 = 1;
+vector<double> Saddle.notchCenterType37Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType37Notch1 = {66.675, 66.675, 1251.000};
+// 38: B3 leg -x upstream (lower part), 14.4 kg
+int Saddle.nBoxType38 = 1;
+int Saddle.nVertType38 = 4;
+vector<double> Saddle.outlineType38UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType38VVerts = {-489.308, 489.308, 489.308, -489.308};
+double Saddle.lengthType38 = 152.400;
+string Saddle.materialType38 = "G4_Al";
+vector<double> Saddle.centerType38Box1 = {-4404.000, -1670.272, 22995.200};
+string Saddle.orientationType38Box1 = "000";
+int Saddle.nHolesType38 = 0;
+int Saddle.nNotchesType38 = 1;
+vector<double> Saddle.notchCenterType38Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType38Notch1 = {66.675, 490.308, 66.675};
+// 39: B3 leg -x downstream (lower part), 14.4 kg
+int Saddle.nBoxType39 = 1;
+int Saddle.nVertType39 = 4;
+vector<double> Saddle.outlineType39UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType39VVerts = {-489.308, 489.308, 489.308, -489.308};
+double Saddle.lengthType39 = 152.400;
+string Saddle.materialType39 = "G4_Al";
+vector<double> Saddle.centerType39Box1 = {-4404.000, -1670.272, 25242.800};
+string Saddle.orientationType39Box1 = "000";
+int Saddle.nHolesType39 = 0;
+int Saddle.nNotchesType39 = 1;
+vector<double> Saddle.notchCenterType39Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType39Notch1 = {66.675, 490.308, 66.675};
+// 40: B3 bottom rail +x, 36.7 kg
+int Saddle.nBoxType40 = 1;
+int Saddle.nVertType40 = 4;
+vector<double> Saddle.outlineType40UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType40VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType40 = 2500.000;
+string Saddle.materialType40 = "G4_Al";
+vector<double> Saddle.centerType40Box1 = {-3167.400, -2235.790, 24119.000};
+string Saddle.orientationType40Box1 = "000";
+int Saddle.nHolesType40 = 0;
+int Saddle.nNotchesType40 = 1;
+vector<double> Saddle.notchCenterType40Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType40Notch1 = {66.675, 66.675, 1251.000};
+// 41: B3 leg +x upstream (lower part), 14.4 kg
+int Saddle.nBoxType41 = 1;
+int Saddle.nVertType41 = 4;
+vector<double> Saddle.outlineType41UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType41VVerts = {-489.308, 489.308, 489.308, -489.308};
+double Saddle.lengthType41 = 152.400;
+string Saddle.materialType41 = "G4_Al";
+vector<double> Saddle.centerType41Box1 = {-3404.000, -1670.272, 22995.200};
+string Saddle.orientationType41Box1 = "000";
+int Saddle.nHolesType41 = 0;
+int Saddle.nNotchesType41 = 1;
+vector<double> Saddle.notchCenterType41Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType41Notch1 = {66.675, 490.308, 66.675};
+// 42: B3 leg +x downstream (lower part), 14.4 kg
+int Saddle.nBoxType42 = 1;
+int Saddle.nVertType42 = 4;
+vector<double> Saddle.outlineType42UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType42VVerts = {-489.308, 489.308, 489.308, -489.308};
+double Saddle.lengthType42 = 152.400;
+string Saddle.materialType42 = "G4_Al";
+vector<double> Saddle.centerType42Box1 = {-3404.000, -1670.272, 25242.800};
+string Saddle.orientationType42Box1 = "000";
+int Saddle.nHolesType42 = 0;
+int Saddle.nNotchesType42 = 1;
+vector<double> Saddle.notchCenterType42Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType42Notch1 = {66.675, 490.308, 66.675};
+// 43: B3 bottom cross member upstream, 19.4 kg
+int Saddle.nBoxType43 = 1;
+int Saddle.nVertType43 = 4;
+vector<double> Saddle.outlineType43UVerts = {660.390, 660.390, -660.390, -660.390};
+vector<double> Saddle.outlineType43VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType43 = 152.400;
+string Saddle.materialType43 = "G4_Al";
+vector<double> Saddle.centerType43Box1 = {-3904.000, -2235.790, 22995.200};
+string Saddle.orientationType43Box1 = "000";
+int Saddle.nHolesType43 = 0;
+int Saddle.nNotchesType43 = 1;
+vector<double> Saddle.notchCenterType43Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType43Notch1 = {661.390, 66.675, 66.675};
+// 44: B3 cross tie upstream, 12.5 kg
+int Saddle.nBoxType44 = 1;
+int Saddle.nVertType44 = 4;
+vector<double> Saddle.outlineType44UVerts = {423.790, 423.790, -423.790, -423.790};
+vector<double> Saddle.outlineType44VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType44 = 152.400;
+string Saddle.materialType44 = "G4_Al";
+vector<double> Saddle.centerType44Box1 = {-3904.000, -1353.800, 22995.200};
+string Saddle.orientationType44Box1 = "000";
+int Saddle.nHolesType44 = 0;
+int Saddle.nNotchesType44 = 1;
+vector<double> Saddle.notchCenterType44Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType44Notch1 = {424.790, 66.675, 66.675};
+// 45: B3 bottom cross member downstream, 19.4 kg
+int Saddle.nBoxType45 = 1;
+int Saddle.nVertType45 = 4;
+vector<double> Saddle.outlineType45UVerts = {660.390, 660.390, -660.390, -660.390};
+vector<double> Saddle.outlineType45VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType45 = 152.400;
+string Saddle.materialType45 = "G4_Al";
+vector<double> Saddle.centerType45Box1 = {-3904.000, -2235.790, 25242.800};
+string Saddle.orientationType45Box1 = "000";
+int Saddle.nHolesType45 = 0;
+int Saddle.nNotchesType45 = 1;
+vector<double> Saddle.notchCenterType45Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType45Notch1 = {661.390, 66.675, 66.675};
+// 46: B3 cross tie downstream, 12.5 kg
+int Saddle.nBoxType46 = 1;
+int Saddle.nVertType46 = 4;
+vector<double> Saddle.outlineType46UVerts = {423.790, 423.790, -423.790, -423.790};
+vector<double> Saddle.outlineType46VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType46 = 152.400;
+string Saddle.materialType46 = "G4_Al";
+vector<double> Saddle.centerType46Box1 = {-3904.000, -1353.800, 25242.800};
+string Saddle.orientationType46Box1 = "000";
+int Saddle.nHolesType46 = 0;
+int Saddle.nNotchesType46 = 1;
+vector<double> Saddle.notchCenterType46Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType46Notch1 = {424.790, 66.675, 66.675};
+// 47: B4 bottom rail -x, 36.7 kg
+int Saddle.nBoxType47 = 1;
+int Saddle.nVertType47 = 4;
+vector<double> Saddle.outlineType47UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType47VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType47 = 2500.000;
+string Saddle.materialType47 = "G4_Al";
+vector<double> Saddle.centerType47Box1 = {-4640.600, -2235.790, 26639.000};
+string Saddle.orientationType47Box1 = "000";
+int Saddle.nHolesType47 = 0;
+int Saddle.nNotchesType47 = 1;
+vector<double> Saddle.notchCenterType47Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType47Notch1 = {66.675, 66.675, 1251.000};
+// 48: B4 leg -x upstream (lower part), 14.4 kg
+int Saddle.nBoxType48 = 1;
+int Saddle.nVertType48 = 4;
+vector<double> Saddle.outlineType48UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType48VVerts = {-489.308, 489.308, 489.308, -489.308};
+double Saddle.lengthType48 = 152.400;
+string Saddle.materialType48 = "G4_Al";
+vector<double> Saddle.centerType48Box1 = {-4404.000, -1670.272, 25515.200};
+string Saddle.orientationType48Box1 = "000";
+int Saddle.nHolesType48 = 0;
+int Saddle.nNotchesType48 = 1;
+vector<double> Saddle.notchCenterType48Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType48Notch1 = {66.675, 490.308, 66.675};
+// 49: B4 leg -x downstream (lower part), 14.4 kg
+int Saddle.nBoxType49 = 1;
+int Saddle.nVertType49 = 4;
+vector<double> Saddle.outlineType49UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType49VVerts = {-489.308, 489.308, 489.308, -489.308};
+double Saddle.lengthType49 = 152.400;
+string Saddle.materialType49 = "G4_Al";
+vector<double> Saddle.centerType49Box1 = {-4404.000, -1670.272, 27762.800};
+string Saddle.orientationType49Box1 = "000";
+int Saddle.nHolesType49 = 0;
+int Saddle.nNotchesType49 = 1;
+vector<double> Saddle.notchCenterType49Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType49Notch1 = {66.675, 490.308, 66.675};
+// 50: B4 bottom rail +x, 36.7 kg
+int Saddle.nBoxType50 = 1;
+int Saddle.nVertType50 = 4;
+vector<double> Saddle.outlineType50UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType50VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType50 = 2500.000;
+string Saddle.materialType50 = "G4_Al";
+vector<double> Saddle.centerType50Box1 = {-3167.400, -2235.790, 26639.000};
+string Saddle.orientationType50Box1 = "000";
+int Saddle.nHolesType50 = 0;
+int Saddle.nNotchesType50 = 1;
+vector<double> Saddle.notchCenterType50Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType50Notch1 = {66.675, 66.675, 1251.000};
+// 51: B4 leg +x upstream (lower part), 14.4 kg
+int Saddle.nBoxType51 = 1;
+int Saddle.nVertType51 = 4;
+vector<double> Saddle.outlineType51UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType51VVerts = {-489.308, 489.308, 489.308, -489.308};
+double Saddle.lengthType51 = 152.400;
+string Saddle.materialType51 = "G4_Al";
+vector<double> Saddle.centerType51Box1 = {-3404.000, -1670.272, 25515.200};
+string Saddle.orientationType51Box1 = "000";
+int Saddle.nHolesType51 = 0;
+int Saddle.nNotchesType51 = 1;
+vector<double> Saddle.notchCenterType51Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType51Notch1 = {66.675, 490.308, 66.675};
+// 52: B4 leg +x downstream (lower part), 14.4 kg
+int Saddle.nBoxType52 = 1;
+int Saddle.nVertType52 = 4;
+vector<double> Saddle.outlineType52UVerts = {76.200, 76.200, -76.200, -76.200};
+vector<double> Saddle.outlineType52VVerts = {-489.308, 489.308, 489.308, -489.308};
+double Saddle.lengthType52 = 152.400;
+string Saddle.materialType52 = "G4_Al";
+vector<double> Saddle.centerType52Box1 = {-3404.000, -1670.272, 27762.800};
+string Saddle.orientationType52Box1 = "000";
+int Saddle.nHolesType52 = 0;
+int Saddle.nNotchesType52 = 1;
+vector<double> Saddle.notchCenterType52Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType52Notch1 = {66.675, 490.308, 66.675};
+// 53: B4 bottom cross member upstream, 19.4 kg
+int Saddle.nBoxType53 = 1;
+int Saddle.nVertType53 = 4;
+vector<double> Saddle.outlineType53UVerts = {660.390, 660.390, -660.390, -660.390};
+vector<double> Saddle.outlineType53VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType53 = 152.400;
+string Saddle.materialType53 = "G4_Al";
+vector<double> Saddle.centerType53Box1 = {-3904.000, -2235.790, 25515.200};
+string Saddle.orientationType53Box1 = "000";
+int Saddle.nHolesType53 = 0;
+int Saddle.nNotchesType53 = 1;
+vector<double> Saddle.notchCenterType53Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType53Notch1 = {661.390, 66.675, 66.675};
+// 54: B4 cross tie upstream, 12.5 kg
+int Saddle.nBoxType54 = 1;
+int Saddle.nVertType54 = 4;
+vector<double> Saddle.outlineType54UVerts = {423.790, 423.790, -423.790, -423.790};
+vector<double> Saddle.outlineType54VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType54 = 152.400;
+string Saddle.materialType54 = "G4_Al";
+vector<double> Saddle.centerType54Box1 = {-3904.000, -1353.800, 25515.200};
+string Saddle.orientationType54Box1 = "000";
+int Saddle.nHolesType54 = 0;
+int Saddle.nNotchesType54 = 1;
+vector<double> Saddle.notchCenterType54Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType54Notch1 = {424.790, 66.675, 66.675};
+// 55: B4 bottom cross member downstream, 19.4 kg
+int Saddle.nBoxType55 = 1;
+int Saddle.nVertType55 = 4;
+vector<double> Saddle.outlineType55UVerts = {660.390, 660.390, -660.390, -660.390};
+vector<double> Saddle.outlineType55VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType55 = 152.400;
+string Saddle.materialType55 = "G4_Al";
+vector<double> Saddle.centerType55Box1 = {-3904.000, -2235.790, 27762.800};
+string Saddle.orientationType55Box1 = "000";
+int Saddle.nHolesType55 = 0;
+int Saddle.nNotchesType55 = 1;
+vector<double> Saddle.notchCenterType55Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType55Notch1 = {661.390, 66.675, 66.675};
+// 56: B4 cross tie downstream, 12.5 kg
+int Saddle.nBoxType56 = 1;
+int Saddle.nVertType56 = 4;
+vector<double> Saddle.outlineType56UVerts = {423.790, 423.790, -423.790, -423.790};
+vector<double> Saddle.outlineType56VVerts = {-76.200, 76.200, 76.200, -76.200};
+double Saddle.lengthType56 = 152.400;
+string Saddle.materialType56 = "G4_Al";
+vector<double> Saddle.centerType56Box1 = {-3904.000, -1353.800, 27762.800};
+string Saddle.orientationType56Box1 = "000";
+int Saddle.nHolesType56 = 0;
+int Saddle.nNotchesType56 = 1;
+vector<double> Saddle.notchCenterType56Notch1 = {0, 0, 0};
+vector<double> Saddle.notchDimType56Notch1 = {424.790, 66.675, 66.675};
+// 57: rail -x (south), 71.6 kg
+int Saddle.nBoxType57 = 1;
+int Saddle.nVertType57 = 4;
+vector<double> Saddle.outlineType57UVerts = {30.000, 30.000, -30.000, -30.000};
+vector<double> Saddle.outlineType57VVerts = {-22.000, 22.000, 22.000, -22.000};
+double Saddle.lengthType57 = 3444.000;
+string Saddle.materialType57 = "G4_Fe";
+vector<double> Saddle.centerType57Box1 = {-4404.000, -728.000, 19551.000};
+string Saddle.orientationType57Box1 = "000";
+int Saddle.nHolesType57 = 0;
+int Saddle.nNotchesType57 = 0;
+// 58: rail +x (north, master), 71.6 kg
+int Saddle.nBoxType58 = 1;
+int Saddle.nVertType58 = 4;
+vector<double> Saddle.outlineType58UVerts = {30.000, 30.000, -30.000, -30.000};
+vector<double> Saddle.outlineType58VVerts = {-22.000, 22.000, 22.000, -22.000};
+double Saddle.lengthType58 = 3444.000;
+string Saddle.materialType58 = "G4_Fe";
+vector<double> Saddle.centerType58Box1 = {-3404.000, -728.000, 19551.000};
+string Saddle.orientationType58Box1 = "000";
+int Saddle.nHolesType58 = 0;
+int Saddle.nNotchesType58 = 0;
+
+// This tells emacs to view this file in c++ mode.
+// Local Variables:
+// mode:c++
+// End:

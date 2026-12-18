@@ -115,6 +115,15 @@ cet_build_plugin(CRYEventGenerator art::module
       Offline::SeedService
 )
 
+cet_build_plugin(EcoMugEventGenerator art::module
+    REG_SOURCE src/EcoMugEventGenerator_module.cc
+    LIBRARIES REG
+      Offline::GeometryService
+      Offline::GlobalConstantsService
+      Offline::MCDataProducts
+      Offline::SeedService
+)
+
 cet_build_plugin(CryResampler art::module
     REG_SOURCE src/CryResampler_module.cc
     LIBRARIES REG

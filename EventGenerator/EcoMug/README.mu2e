@@ -1,0 +1,15 @@
+EcoMug: Efficient COsmic MUon Generator, vendored for the cosmic stop stand study.
+
+Upstream : https://github.com/dr4kan/EcoMug
+Version  : v3.0 (tag), file EcoMug.h, unmodified except that trailing whitespace
+           is stripped on 13 lines (Offline's pre-commit check rejects it)
+sha256   : 20f8f7df99c4aa8a5ed9dff06f6b696845cdd78934489f4f76cedb9a2bf1cc8a (upstream)
+           09dea7227d5625de9c1d1044b2754c35055682fa5ada09f64610795b4666b741 (this copy)
+Reference: D. Pagano et al., NIM A 1014 (2021) 165732, doi:10.1016/j.nima.2021.165732
+License  : GNU GPL v3 or later (see LICENSE in this directory)
+
+EcoMug is GPL-3.0 while Offline is Apache-2.0. It lives only on the
+cosmic_stop_stand_v07 branch and must not be merged upstream as is; an upstream
+version would need EcoMug as an external product instead.
+
+Used by EventGenerator/src/EcoMugEventGenerator_module.cc.

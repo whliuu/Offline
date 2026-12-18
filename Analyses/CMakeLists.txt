@@ -133,6 +133,19 @@ cet_build_plugin(CountVirtualDetectorHits art::module
       Offline::MCDataProducts
 )
 
+cet_build_plugin(CosmicStopCrvAna art::module
+    REG_SOURCE src/CosmicStopCrvAna_module.cc
+    LIBRARIES REG
+      art_root_io::TFileService_service
+      Offline::CosmicRayShieldGeom
+      Offline::DataProducts
+      Offline::GeometryService
+      Offline::MCDataProducts
+      Offline::ServicesGeom
+      CLHEP::CLHEP
+      ROOT::Tree
+)
+
 cet_build_plugin(CRYGenPlots art::module
     REG_SOURCE src/CRYGenPlots_module.cc
     LIBRARIES REG

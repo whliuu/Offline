@@ -1,0 +1,47 @@
+// CRY cosmic muons aimed at the cosmic stopping stand (Mu2eG4/geom/geom_cosmicStopStand_v07_hall.txt),
+// the CRY stage 1 of the stand's chain (CosmicStopStand fcl/stand/s1_cry.fcl), the cross-check of its
+// EcoMug samples. Site, date, altitude and sub-box as Production/JobConfig/cosmic/extractedCRYconfig.txt,
+// with three changes:
+//   - muons only (EcoMug makes nothing else);
+//   - no per-particle energy threshold (production: 50 MeV), since stopping muons are slow;
+//   - the target box is a 6 m cube about the stand's plates (-3904, -4.8, 21084.69), enclosing
+//     EcoMug's 3 m sphere, so CRY keeps every muon EcoMug could aim at the stand.
+// The 300 m sub-box is production's: the stand is 20 m below the surface, and a smaller box
+// would cut the inclined muons.
+
+int cosmicCRY.verbose = 0;
+
+string cosmicCRY.refPoint = "UNDEFINED";
+double cosmicCRY.refX0 = -3904;
+double cosmicCRY.refY0 = 20000;   // the surface, as in production
+double cosmicCRY.refZ0 = 21084.69;
+
+bool cosmicCRY.projectToTargetBox = true;
+double cosmicCRY.targetBoxXmin = -6904;
+double cosmicCRY.targetBoxXmax =  -904;
+double cosmicCRY.targetBoxYmin = -3004.8;
+double cosmicCRY.targetBoxYmax =  2995.2;
+double cosmicCRY.targetBoxZmin = 18084.69;
+double cosmicCRY.targetBoxZmax = 24084.69;
+
+bool cosmicCRY.returnMuons = true;
+bool cosmicCRY.returnNeutrons = false;
+bool cosmicCRY.returnProtons = false;
+bool cosmicCRY.returnGammas = false;
+bool cosmicCRY.returnElectrons = false;
+bool cosmicCRY.returnPions = false;
+bool cosmicCRY.returnKaons = false;
+
+int cosmicCRY.month = 6;
+int cosmicCRY.day = 21;
+int cosmicCRY.year = 2021;
+
+double cosmicCRY.latitude = 41.8;
+int cosmicCRY.altitude = 0;
+double cosmicCRY.subboxLength = 300.;  // m
+double cosmicCRY.maxShowerEn  = 1e8;   // MeV; no cap, as production
+double cosmicCRY.minShowerEn  = 0;     // MeV, per particle
+
+// Local Variables:
+// mode:c++
+// End:
